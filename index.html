@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oakmont Field Group</title>
+  <meta name="description" content="Oakmont Field Group provides field communications, customer engagement, team development and full-time career opportunities across the Greater Toronto Area.">
+  <style>
+    :root{
+      --bg:#f5f0e8;
+      --surface:#fffdf9;
+      --ink:#252525;
+      --muted:#66615b;
+      --accent:#722f37;
+      --accent-dark:#532228;
+      --line:#ded6ca;
+      --soft:#ebe3d8;
+      --max:1160px;
+      --radius:22px;
+      --shadow:0 18px 50px rgba(46,36,28,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      color:var(--ink);
+      background:var(--bg);
+      line-height:1.6;
+    }
+    h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.08}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
+    header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(245,240,232,.94);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800}
+    .logo{
+      width:44px;height:44px;border-radius:50%;
+      display:grid;place-items:center;
+      background:var(--accent);color:white;
+      font-family:Georgia,serif;font-size:22px;
+    }
+    nav{display:flex;align-items:center;gap:22px;font-size:.95rem}
+    nav a:hover{color:var(--accent)}
+    .button{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:13px 20px;border-radius:999px;
+      background:var(--accent);color:white;font-weight:700;
+      border:1px solid var(--accent);transition:.2s;
+    }
+    .button:hover{background:var(--accent-dark);transform:translateY(-1px)}
+    .button.secondary{background:transparent;color:var(--ink);border-color:var(--ink)}
+    .hero{padding:84px 0 64px}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}
+    .eyebrow{
+      display:inline-block;color:var(--accent);font-weight:800;
+      text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;
+    }
+    h1{font-size:clamp(3rem,7vw,6rem);letter-spacing:-.045em;margin:16px 0 22px}
+    .lead{font-size:1.12rem;color:var(--muted);max-width:64ch}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-card{
+      min-height:500px;border-radius:32px;padding:34px;
+      background:
+        linear-gradient(145deg,rgba(114,47,55,.92),rgba(53,37,33,.92)),
+        radial-gradient(circle at 20% 20%,#b78978,transparent 35%);
+      color:white;display:flex;flex-direction:column;justify-content:flex-end;
+      box-shadow:var(--shadow);position:relative;overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+      border:1px solid rgba(255,255,255,.26);top:-80px;right:-80px;
+    }
+    .hero-card:after{
+      content:"";position:absolute;width:180px;height:180px;border-radius:50%;
+      border:1px solid rgba(255,255,255,.18);top:90px;right:80px;
+    }
+    .hero-card img,.photo-card img,.visual-tile img{
+      position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    }
+    .hero-card:after,.photo-card:after,.visual-tile:after{
+      content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,20,18,.06),rgba(25,20,18,.70));
+    }
+    .hero-card h2{font-size:2.2rem;margin:0 0 10px;position:relative}
+    .hero-card p{margin:0;color:#f0e7df;position:relative}
+    section{padding:74px 0}
+    .section-head{max-width:760px;margin-bottom:32px}
+    .section-head h2{font-size:clamp(2.2rem,4vw,3.7rem);margin:8px 0 14px}
+    .section-head p{color:var(--muted)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+    .card{
+      background:var(--surface);border:1px solid var(--line);
+      border-radius:var(--radius);padding:28px;box-shadow:0 8px 24px rgba(46,36,28,.05)
+    }
+    .card h3{font-size:1.55rem;margin:8px 0 10px}
+    .card p,.card li{color:var(--muted)}
+    .number{
+      width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+      background:var(--accent);color:white;font-weight:800;
+    }
+    .band{background:#272320;color:white}
+    .band .section-head p,.band .card p,.band .card li{color:#d9d0c7}
+    .band .card{background:#332e2a;border-color:#4e4741}
+    .steps{display:grid;gap:16px}
+    .step{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start}
+    .step h3{margin:4px 0 6px}
+    .role-title{display:flex;justify-content:space-between;gap:15px;align-items:start}
+    .tag{
+      display:inline-block;padding:7px 11px;border-radius:999px;
+      background:var(--soft);color:var(--accent);font-size:.82rem;font-weight:800;
+      white-space:nowrap;
+    }
+    ul{padding-left:20px}
+    .contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px}
+    form{display:grid;gap:14px}
+    label{font-weight:700;font-size:.92rem}
+    input,textarea,select{
+      width:100%;padding:14px 15px;border:1px solid var(--line);
+      border-radius:12px;background:white;font:inherit;color:var(--ink);
+    }
+    textarea{min-height:140px;resize:vertical}
+    footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted)}
+    .footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .mobile-toggle{display:none;background:none;border:0;font-size:1.6rem}
+
+    .photo-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:28px}
+    .photo-card{
+      min-height:300px;border-radius:var(--radius);overflow:hidden;
+      border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);
+      position:relative;
+    }
+    .photo-card svg{width:100%;height:100%;display:block;position:absolute;inset:0}
+    .photo-caption{
+      position:absolute;left:18px;right:18px;bottom:18px;padding:15px 17px;
+      border-radius:16px;background:rgba(30,25,22,.78);color:white;
+      backdrop-filter:blur(8px);font-weight:700
+    }
+    .visual-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+    .visual-tile{
+      min-height:230px;border-radius:var(--radius);overflow:hidden;
+      border:1px solid var(--line);position:relative;background:#ddd
+    }
+    .visual-tile svg{width:100%;height:100%;display:block;position:absolute;inset:0}
+    .visual-tile span{
+      position:absolute;left:14px;bottom:14px;padding:9px 12px;border-radius:999px;
+      background:rgba(30,25,22,.78);color:#fff;font-size:.86rem;font-weight:800
+    }
+
+    @media(max-width:900px){
+      .hero-grid,.grid-3,.grid-2,.contact,.photo-grid,.visual-strip{grid-template-columns:1fr}
+      nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--surface);padding:22px;flex-direction:column;border-bottom:1px solid var(--line)}
+      nav.open{display:flex}
+      .mobile-toggle{display:block}
+      header .button.desktop{display:none}
+      .hero{padding-top:54px}
+      .hero-card{min-height:390px}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">
+      <span class="logo">O</span>
+      <span>Oakmont Field Group</span>
+    </a>
+    <button class="mobile-toggle" aria-label="Open menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#work">What We Do</a>
+      <a href="#development">Team Development</a>
+      <a href="#careers">Careers</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="button desktop" href="#careers">Explore Careers</a>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Field communications across the GTA</span>
+      <h1>Professional conversations that move people forward.</h1>
+      <p class="lead">Oakmont Field Group develops confident public-facing teams for in-person campaigns across the Greater Toronto Area. Our work combines clear communication, customer engagement, practical training and performance-focused development.</p>
+      <div class="actions">
+        <a class="button" href="#careers">View Opportunities</a>
+        <a class="button secondary" href="#work">Discover Our Approach</a>
+      </div>
+    </div>
+    <div class="hero-card" aria-label="Professional team preparing for a field campaign">
+      <img src="https://images.pexels.com/photos/9034732/pexels-photo-9034732.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Professional team participating in an office training session">
+      <div style="position:relative;z-index:2;margin-top:auto">
+        <h2>People first. Standards always.</h2>
+        <p>We prepare team members to represent campaigns professionally, communicate information clearly and create respectful experiences in every interaction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">About Oakmont</span>
+      <h2>A practical approach to field communication and development.</h2>
+      <p>Oakmont Field Group is built around professionalism, accountability, teamwork and continuous improvement. We believe strong public engagement begins with well-prepared people who understand the campaign, communicate with confidence and treat every conversation with respect.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card"><div class="number">1</div><h3>Clear communication</h3><p>We focus on accurate information, active listening and professional public interaction.</p></article>
+      <article class="card"><div class="number">2</div><h3>Accountability</h3><p>Team members are coached to meet clear expectations and maintain consistent standards.</p></article>
+      <article class="card"><div class="number">3</div><h3>Continuous growth</h3><p>Regular feedback and practical experience support improvement at every level.</p></article>
+    </div>
+    <div class="photo-grid">
+      <div class="photo-card">
+        <img src="https://images.pexels.com/photos/7653774/pexels-photo-7653774.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Diverse professional team collaborating in a modern office" loading="lazy">
+        <div class="photo-caption">Structured team preparation and practical coaching</div>
+      </div>
+      <div class="photo-card">
+        <img src="https://images.pexels.com/photos/7144252/pexels-photo-7144252.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Two professionals having a customer-focused conversation" loading="lazy">
+        <div class="photo-caption">Respectful, clear public engagement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What we do</span>
+      <h2>In-person engagement delivered professionally.</h2>
+      <p>Our teams support public-facing campaigns through direct conversations in communities across the GTA.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card"><h3>Campaign representation</h3><p>Team members present campaign information accurately and maintain a professional standard throughout each interaction.</p></article>
+      <article class="card"><h3>Customer conversations</h3><p>Representatives answer questions, listen carefully and help members of the public understand the information being presented.</p></article>
+      <article class="card"><h3>Performance teamwork</h3><p>Daily preparation, shared goals, feedback and field support help teams improve together.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="development">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Team development</span>
+      <h2>Training that continues beyond the first day.</h2>
+      <p>Our development process combines structured onboarding with practical coaching and regular feedback.</p>
+    </div>
+    <div class="grid-2">
+      <div class="steps">
+        <div class="step"><div class="number">1</div><div><h3>Structured onboarding</h3><p>New team members learn campaign information, communication standards and role expectations.</p></div></div>
+        <div class="step"><div class="number">2</div><div><h3>Practical field coaching</h3><p>Training continues through demonstrations, observation and guided public interactions.</p></div></div>
+        <div class="step"><div class="number">3</div><div><h3>Performance feedback</h3><p>Ongoing coaching focuses on communication quality, consistency and individual development.</p></div></div>
+      </div>
+      <div class="card">
+        <span class="tag">Professional growth</span>
+        <h3>Build skills through real experience.</h3>
+        <p>Team members receive ongoing coaching, practical feedback and opportunities to take on greater responsibility as they grow in the role.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="careers">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Careers</span>
+      <h2>Develop your communication skills through real experience.</h2>
+      <p>Current opportunities are full-time, in-person and field-based. Applicants should be comfortable speaking directly with members of the public and working toward individual and team goals.</p>
+    </div>
+    <div class="visual-strip">
+      <div class="visual-tile">
+        <img src="https://images.pexels.com/photos/5934182/pexels-photo-5934182.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Professionals discussing documents" loading="lazy">
+        <span>Public conversations</span>
+      </div>
+      <div class="visual-tile">
+        <img src="https://images.pexels.com/photos/8761335/pexels-photo-8761335.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Professional presentation in an office" loading="lazy">
+        <span>Campaign knowledge</span>
+      </div>
+      <div class="visual-tile">
+        <img src="https://images.pexels.com/photos/9034755/pexels-photo-9034755.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Business team discussing performance" loading="lazy">
+        <span>Performance growth</span>
+      </div>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <div class="role-title"><div><h3>Customer Engagement Representative</h3><p>Greater Toronto Area · Full-time · In person</p></div><span class="tag">Now hiring</span></div>
+        <ul>
+          <li>Speak directly with members of the public</li>
+          <li>Present campaign information clearly</li>
+          <li>Answer questions professionally</li>
+          <li>Work toward daily and weekly goals</li>
+          <li>Participate in training and coaching</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>What you can expect</h3>
+        <ul>
+          <li>Competitive compensation with performance-based earning opportunities</li>
+          <li>Structured onboarding and practical training</li>
+          <li>Daily coaching and team support</li>
+          <li>Full-time, in-person schedule</li>
+          <li>Advancement opportunities based on performance</li>
+        </ul>
+        <a class="button" href="#contact">Apply Now</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band">
+  <div class="wrap contact">
+    <div>
+      <span class="eyebrow">Contact</span>
+      <h2>Start a conversation with Oakmont.</h2>
+      <p>For career opportunities and general inquiries, contact <strong>oakmontfieldgroup@gmail.com</strong>.</p>
+      <p>Service area: Greater Toronto Area, Ontario</p>
+    </div>
+    <div class="card">
+      <form onsubmit="event.preventDefault(); window.location.href='mailto:oakmontfieldgroup@gmail.com?subject=Career Application - Oakmont Field Group&body='+encodeURIComponent('Name: '+this.name.value+'\nEmail: '+this.email.value+'\nPhone: '+this.phone.value+'\n\nMessage:\n'+this.message.value);">
+        <div><label for="name">Full name</label><input id="name" name="name" required></div>
+        <div><label for="email">Email address</label><input id="email" name="email" type="email" required></div>
+        <div><label for="phone">Phone number</label><input id="phone" name="phone"></div>
+        <div><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell us about your interest in the opportunity." required></textarea></div>
+        <button class="button" type="submit">Apply by Email</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 Oakmont Field Group. All rights reserved.</span>
+    <span>Greater Toronto Area, Ontario</span>
+  </div>
+</footer>
+<script>
+  document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));
+</script>
+</body>
+</html>
